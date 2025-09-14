@@ -22,3 +22,37 @@ Configurable work factor: You can set the number of “rounds” to slow down br
 
 const { default: bcrypt } = require('bcryptjs');
 const hashPassword = await bcrypt.hash(password,10);
+
+
+⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ How to upload file in imagekit ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐
+
+const {v4: uuidv4} = require('uuid')
+const uploadfile = require('../service/storage.service');
+
+const upload = multer({storage:multer.memoryStorage()})
+
+router.post('/create',authMiddleware,upload.single('image'),async(req,res)=>{
+    const file = req.file;
+    const result = await uploadfile(file.buffer,`${uuidv4()}`)  // imagekit
+    console.log(result.url)
+})
+
+const ImageKit = require("imagekit");
+
+const imagekit = new ImageKit({
+    publicKey : process.env.IMAGEKIT_PUBLIC_KEY,
+    privateKey : process.env.IMAGEKIT_PRIVATE_KEY,
+    urlEndpoint :process.env.IMAGEKIT_URL_ENDPOINT,
+});
+
+const uploadfile = async(file,filename) =>{
+    const respone = await imagekit.upload({
+        file:file,
+        fileName:filename,
+        folder:"social_images"
+    })
+    return respone;
+}
+module.exports = uploadfile;
+
+

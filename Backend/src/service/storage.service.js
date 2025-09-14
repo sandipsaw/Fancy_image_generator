@@ -6,11 +6,12 @@ const imagekit = new ImageKit({
     urlEndpoint :process.env.IMAGEKIT_URL_ENDPOINT,
 });
 
-const uploadfile = async(file) =>{
+const uploadfile = async(file,filename) =>{
     const respone = await imagekit.upload({
         file:file,
+        fileName:filename,
         folder:"social_images"
     })
-    return respone
+    return respone;
 }
 module.exports = uploadfile;
